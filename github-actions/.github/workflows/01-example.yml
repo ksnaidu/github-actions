@@ -1,4 +1,4 @@
-name: HelloWorld
+name: Hello
 
 on:
   push:
@@ -9,7 +9,7 @@ jobs:
 
     steps:
       - name: step1
-        run: echo "Hello World"
+        run: echo "Hello"
 
       - name: step2
         run: echo "Hello github actions"
