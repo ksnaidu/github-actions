@@ -1,0 +1,44 @@
+name: Inputs
+
+on:
+  workflow_dispatch:
+    inputs:
+      logLevel:
+        description: 'Log level'
+        required: true
+        default: 'warning'
+        type: choice
+        options:
+          - info
+          - warning
+          - debug
+
+      print_tags:
+        description: 'True to print to STDOUT'
+        required: true
+        type: boolean
+
+      tags:
+        description: 'Test scenario tags'
+        required: true
+        type: string
+
+      environment:
+        description: 'Environment to run tests against'
+        type: environment
+        required: true
+
+jobs:
+  print_tag:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print log level
+        run: echo "Log level is ${{ inputs.logLevel }}"
+
+      - name: Print tags
+        if: ${{ inputs.print_tags }}
+        run: echo "The tags are ${{ inputs.tags }}"
+
+      - name: Print environment
+        run: echo "The environment is ${{ inputs.environment }}"
