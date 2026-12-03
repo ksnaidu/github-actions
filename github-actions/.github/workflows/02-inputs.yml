@@ -44,3 +44,5 @@ jobs:
 
       - name: Print boolean value
         run: echo "Print tags: ${{ inputs.print_tags }}"
+
+##input values
