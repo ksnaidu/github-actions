@@ -43,4 +43,4 @@ jobs:
         run: echo "The log level is ${{ inputs.logLevel }}"
 
       - name: Print the boolean value to STDOUT
-        run: echo "Print tags: ${{ inputs.print_tags }}"
+        run: 'echo "Print tags: ${{ inputs.print_tags }}"'
