@@ -1,0 +1,16 @@
+name: conditions
+
+on: [push] # Triggers
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: step1
+        if: startsWith(github.ref, 'refs/heads/feature-')
+        run: echo "Hello World"
+
+      - name: step2
+        if: github.ref == 'refs/heads/main'
+        run: echo "Hello Github Actions"
