@@ -1,0 +1,16 @@
+name: Concurrency
+
+on: [push] # Triggers
+
+concurrency:
+  # This workflow should run only once per branch.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true # Cancel existing runs and allow the latest run.
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps: # Stages
+      - name: step1
+        run: sleep 20
