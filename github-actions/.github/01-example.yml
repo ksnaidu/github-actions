@@ -1,0 +1,14 @@
+name: HelloWorld
+
+on: [push]
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest  # Linux OS. We can also use Windows or macOS.
+
+    steps:
+      - name: step1
+        run: echo "Hello World"
+
+      - name: step2
+        run: echo "Hello GitHub Actions"
